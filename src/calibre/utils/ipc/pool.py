@@ -220,7 +220,8 @@ class Pool(Thread):
         with a:
             cmd = 'from {0} import run_main, {1}; run_main({2!r}, {1})'.format(self.__class__.__module__, 'worker_main', a.fileno())
             p = start_worker(cmd, (a.fileno(),))
-        sys.stdout.flush()
+        if sys.stdout is not None:
+            sys.stdout.flush()
         p.stdin.close()
         w = Worker(p, b, self.events, self.name)
         if self.common_data is not None and self.common_data != pickle_dumps(None):

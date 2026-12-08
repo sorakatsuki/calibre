@@ -35,7 +35,15 @@ def do_detach(fork: bool = True, setsid: bool = True, redirect: bool = True) -> 
     is_detached = True
 
 
+def ensure_stdio() -> None:
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, 'w', encoding='utf-8')  # ruff: ignore[open-file-with-context-handler]
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, 'w', encoding='utf-8')  # ruff: ignore[open-file-with-context-handler]
+
+
 def setup_qt_logging() -> None:
+    ensure_stdio()
     from calibre.constants import DEBUG
 
     if not DEBUG:
